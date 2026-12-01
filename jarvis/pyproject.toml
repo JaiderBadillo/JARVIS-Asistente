@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "daxton-ai"
+version = "0.1.0"
+description = "Daxton AI: a classic-style Python voice assistant. Wake word, local speech-to-text, LLM tool-calling brain, ElevenLabs voice, modular skills (apps, web search, system)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "Zachary Leyden" }]
+keywords = ["daxton", "voice-assistant", "jarvis", "elevenlabs", "whisper", "wake-word", "llm", "anthropic", "openai", "ollama"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: MacOS",
+  "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+
+# Core: enough for `daxton chat` in keyword mode with console output.
+dependencies = [
+  "python-dotenv>=1.0",
+  "numpy>=1.26",
+  "httpx>=0.25",
+  "ddgs>=9.0",
+]
+
+[project.optional-dependencies]
+audio = ["sounddevice>=0.4.6"]
+elevenlabs = ["elevenlabs>=2.0"]
+anthropic = ["anthropic>=0.40"]
+openai = ["openai>=1.50"]
+ollama = ["ollama>=0.4"]
+whisper = ["faster-whisper>=1.1"]
+google = ["SpeechRecognition>=3.10"]
+wake = ["openwakeword>=0.6", "onnxruntime>=1.16"]
+ui = ["fastapi>=0.110", "uvicorn[standard]>=0.29", "psutil>=5.9", "qrcode>=7.4"]
+all = [
+  "sounddevice>=0.4.6",
+  "elevenlabs>=2.0",
+  "anthropic>=0.40",
+  "openai>=1.50",
+  "ollama>=0.4",
+  "faster-whisper>=1.1",
+  "SpeechRecognition>=3.10",
+  "openwakeword>=0.6",
+  "onnxruntime>=1.16",
+  "fastapi>=0.110",
+  "uvicorn[standard]>=0.29",
+  "psutil>=5.9",
+  "qrcode>=7.4",
+]
+dev = ["pytest>=7.4", "fastapi>=0.110", "psutil>=5.9", "qrcode>=7.4"]
+
+[project.scripts]
+daxton = "daxton.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Tech-Cowboy/daxton-ai"
+
+[tool.setuptools.packages.find]
+include = ["daxton*"]
+
+[tool.setuptools.package-data]
+daxton = ["ui/static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

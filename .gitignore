@@ -1,0 +1,12 @@
+# secretos: nunca subir las claves
+.env
+*.env
+!.env.example
+# entorno y cachés
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# proyectos generados por Codex y registros
+proyectos/
+*.log
